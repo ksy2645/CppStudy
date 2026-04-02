@@ -3,7 +3,7 @@
 
 #include "DamageCalculator.h"
 
-bool isCriticalHit(const float criticalChance)
+bool IsCriticalHit(const float criticalChance)
 {
     const int randomValue = std::rand() % 100;
     const int chancePercent = static_cast<int>(criticalChance * 100.f);
@@ -11,35 +11,35 @@ bool isCriticalHit(const float criticalChance)
     return randomValue < chancePercent;
 }
 
-int applyDefense(const int rawDamage, const int defense)
+int ApplyDefense(const int rawDamage, const int defense)
 {
     const int finalDamage = rawDamage < defense ? 0 : rawDamage - defense;
     return finalDamage;
 }
 
-int calculateDamage(const AttackerStats &attacker, const DefenderStats &defender, const bool isCritical)
+int CalculateDamage(const AttackerStats &attacker, const DefenderStats &defender, const bool isCritical)
 {
-    int rawDamage = attacker.attackPower;
+    int rawDamage = attacker.AttackPower;
     if (isCritical)
     {
-        rawDamage *= attacker.criticalMultiplier;
+        rawDamage *= attacker.CriticalMultiplier;
     }
 
-    return applyDefense(rawDamage, defender.Defense);
+    return ApplyDefense(rawDamage, defender.Defense);
 }
 
-void printBattleResult(const AttackerStats &attacker, const DefenderStats &defender, const int finalDamage, const bool isCritical)
+void PrintBattleResult(const AttackerStats &attacker, const DefenderStats &defender, const int finalDamage, const bool isCritical)
 {
-    std::cout << "Attacker attack power: " << attacker.attackPower << std::endl;
-    std::cout << "Attacker critical chance: " << attacker.criticalChance << std::endl;
-    std::cout << "Attacker critical multiplier: " << attacker.criticalMultiplier << std::endl;
+    std::cout << "Attacker attack power: " << attacker.AttackPower << std::endl;
+    std::cout << "Attacker critical chance: " << attacker.CriticalChance << std::endl;
+    std::cout << "Attacker critical multiplier: " << attacker.CriticalMultiplier << std::endl;
     std::cout << "Defender HP: " << defender.HP << std::endl;
     std::cout << "Defender Defense: " << defender.Defense << std::endl;
     std::cout << "Is critical hit: " << (isCritical ? "Yes" : "No") << std::endl;
     std::cout << "Final damage: " << finalDamage << std::endl;
 }
 
-void clampHP(int &hp)
+void ClampHP(int &hp)
 {
     if (hp < 0)
     {

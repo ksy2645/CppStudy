@@ -4,31 +4,31 @@
 int main()
 {
     Character character("KIM", 100, 20);
-    character.printStatus();
+    character.PrintStatus();
 
     std::cout << "------------------------" << std::endl;
     std::cout << "character takes 30 damage." << std::endl;
-    if (!character.canAttack())
+    if (!character.CanAttack())
     {
         std::cout << "character can't attack." << std::endl;
     }
     else
     {
-        character.takeDamage(30);
+        character.TakeDamage(30);
     }
-    character.printStatus();
+    character.PrintStatus();
 
     std::cout << "------------------------" << std::endl;
     std::cout << "character heals 20 HP." << std::endl;
-    if (character.isDead())
+    if (character.IsDead())
     {
         std::cout << "character is dead. can't heal." << std::endl;
     }
     else
     {
-        character.heal(20);
+        character.Heal(20);
     }
-    character.printStatus();
+    character.PrintStatus();
 
     return 0;
 }

@@ -1,8 +1,8 @@
 struct AttackerStats
 {
-    int attackPower;
-    float criticalChance;
-    float criticalMultiplier;
+    int AttackPower;
+    float CriticalChance;
+    float CriticalMultiplier;
 };
 
 struct DefenderStats
@@ -11,9 +11,9 @@ struct DefenderStats
     int Defense;
 };
 
-bool isCriticalHit(const float criticalChance);
-int applyDefense(const int rawDamage, const int defense);
-int calculateDamage(const AttackerStats &attacker, const DefenderStats &defender, const bool isCritical);
-void printBattleResult(const AttackerStats &attacker, const DefenderStats &defender, const int finalDamage, const bool isCritical);
+bool IsCriticalHit(const float criticalChance);
+int ApplyDefense(const int rawDamage, const int defense);
+int CalculateDamage(const AttackerStats &attacker, const DefenderStats &defender, const bool isCritical);
+void PrintBattleResult(const AttackerStats &attacker, const DefenderStats &defender, const int finalDamage, const bool isCritical);
 
-void clampHP(int &hp);
+void ClampHP(int &hp);
