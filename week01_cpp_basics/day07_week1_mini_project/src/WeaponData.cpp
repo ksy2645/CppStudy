@@ -109,7 +109,7 @@ const WeaponData *FindMaxPriceWeapon(const WeaponData weapons[], size_t count)
     return maxPriceWeapon;
 }
 
-const std::string GetWeaponTypeString(WeaponType type)
+std::string GetWeaponTypeString(WeaponType type)
 {
     switch (type)
     {
@@ -124,7 +124,7 @@ const std::string GetWeaponTypeString(WeaponType type)
     }
 }
 
-const std::string GetItemGradeString(ItemGrade grade)
+std::string GetItemGradeString(ItemGrade grade)
 {
     switch (grade)
     {
