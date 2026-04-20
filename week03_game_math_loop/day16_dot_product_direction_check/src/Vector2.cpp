@@ -84,7 +84,7 @@ float Vector2::Distance(const Vector2 &a, const Vector2 &b)
     return b.Subtract(a).Length();
 }
 
-float Vector2::Dot(const Vector2 &other) const
+float Vector2::DotNormalized(const Vector2 &other) const
 {
     Vector2 thisVecNorm = Normalize();
     Vector2 targetVectNorm = other.Normalize();

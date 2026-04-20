@@ -28,7 +28,7 @@ const char *GetDirectionStr(const float dot)
 void PrintToTargetDirection(const Vector2 &srcPos, const Vector2 &srcDir, const Vector2 &targetPos, const char *srcName, const char *targetName)
 {
     Vector2 toTarget = targetPos - srcPos;
-    float dot = srcDir.Dot(toTarget);
+    float dot = srcDir.DotNormalized(toTarget);
     std::cout << "dot value: " << dot << '\n';
     std::cout << srcName << " to " << targetName << " direction is " << GetDirectionStr(dot) << '\n';
     if (IsInSight(dot, toTarget.Length()))
@@ -77,7 +77,7 @@ void TestFindMostFrontTarget()
     for (const Vector2 &monsterPos : monsterPoses)
     {
         Vector2 toTarget = monsterPos - playerPos;
-        float dot = playerDir.Dot(toTarget);
+        float dot = playerDir.DotNormalized(toTarget);
         if (mostFrontMonsterPos == nullptr || maxDot < dot)
         {
             mostFrontMonsterPos = &monsterPos;

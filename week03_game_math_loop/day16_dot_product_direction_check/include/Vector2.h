@@ -25,7 +25,7 @@ struct Vector2
     Vector2 Subtract(const Vector2 &other) const;
     Vector2 Multiply(float scalar) const;
     Vector2 Normalize() const;
-    float Dot(const Vector2 &other) const;
+    float DotNormalized(const Vector2 &other) const;
     float Length() const;
     static float Distance(const Vector2 &a, const Vector2 &b);
 };
