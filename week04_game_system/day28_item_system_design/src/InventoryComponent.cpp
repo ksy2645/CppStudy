@@ -1,0 +1,257 @@
+#include "InventoryComponent.h"
+#include <iostream>
+
+InventoryComponent::InventoryComponent()
+{
+    mSlots.reserve(mMaxSlotCount);
+}
+
+void InventoryComponent::AddItemData(const ItemData &itemData)
+{
+    if (itemData.Id <= 0)
+    {
+        return;
+    }
+
+    std::unordered_map<itemID, ItemData>::iterator findIter = mItemDatabase.find(itemData.Id);
+    if (findIter != mItemDatabase.end())
+    {
+        std::cout << "Duplicate item Id: " << itemData.Id << '\n';
+        return;
+    }
+
+    mItemDatabase.emplace(itemData.Id, itemData);
+}
+
+bool InventoryComponent::AddItem(itemID itemId, itemCount count)
+{
+    const ItemData *itemData = FindItemData(itemId);
+    if (nullptr == itemData)
+    {
+        std::cout << "This is a non-existent item. [itemId]: " << itemId << '\n';
+        return false;
+    }
+
+    if (false == CanAddItem(itemId, count))
+    {
+        std::cout << "There are not enough inventory slots. [itemId]: " << itemId << '\n';
+        return false;
+    }
+
+    itemCount remainCount = count;
+    for (InventorySlot &slot : mSlots)
+    {
+        if (slot.Id != itemId)
+        {
+            continue;
+        }
+
+        const itemCount paddingCount = itemData->MaxStack - slot.Count;
+        if (paddingCount < remainCount)
+        {
+            slot.Count = itemData->MaxStack;
+            remainCount -= paddingCount;
+        }
+        else
+        {
+            slot.Count += remainCount;
+            remainCount = 0;
+        }
+    }
+
+    if (0 < remainCount)
+    {
+        size_t loopCount = static_cast<size_t>(remainCount / itemData->MaxStack) + 1;
+        for (size_t ii = 0; ii < loopCount; ++ii)
+        {
+            if (itemData->MaxStack <= remainCount)
+            {
+                mSlots.push_back(InventorySlot(itemId, itemData->MaxStack));
+                remainCount -= itemData->MaxStack;
+            }
+            else if (0 < remainCount)
+            {
+                mSlots.push_back(InventorySlot(itemId, remainCount));
+                remainCount = 0;
+            }
+        }
+    }
+
+    return true;
+}
+
+bool InventoryComponent::RemoveItem(itemID itemId, itemCount count)
+{
+    if (0 == count)
+    {
+        return false;
+    }
+
+    const ItemData *itemData = FindItemData(itemId);
+    if (nullptr == itemData)
+    {
+        return false;
+    }
+
+    if (GetTotalItemCount(itemId) < count)
+    {
+        std::cout << "There are not enough items to remove. [itemId]: " << itemId << '\n';
+        return false;
+    }
+
+    itemCount remainCount = count;
+    // std::vector<InventorySlot>::iterator iter = mSlots.begin();
+    // while (iter != mSlots.end())
+    // {
+    //     if (iter->Id != itemId)
+    //     {
+    //         ++iter;
+    //         continue;
+    //     }
+
+    //     if (iter->Count <= remainCount)
+    //     {
+    //         remainCount -= iter->Count;
+    //         iter = mSlots.erase(iter);
+    //     }
+    //     else
+    //     {
+    //         iter->Count -= remainCount;
+    //         ++iter;
+    //     }
+    // }
+
+    const size_t size = mSlots.size();
+    for (size_t ii = size; 0 <= ii && 0 <= remainCount; --ii)
+    {
+        InventorySlot &slot = mSlots[ii];
+        if (slot.Id != itemId)
+        {
+            continue;
+        }
+
+        if (slot.Count <= remainCount)
+        {
+            remainCount -= slot.Count;
+            mSlots.erase(mSlots.begin() + ii);
+        }
+        else
+        {
+            slot.Count -= remainCount;
+        }
+
+        if (0 == remainCount)
+        {
+            break;
+        }
+    }
+
+    return true;
+}
+
+bool InventoryComponent::CanAddItem(itemID itemId, itemCount count) const
+{
+    const ItemData *itemData = FindItemData(itemId);
+    if (nullptr == itemData)
+    {
+        return false;
+    }
+
+    size_t tmpSize = mSlots.size();
+    itemCount remainCount = count;
+    for (const InventorySlot &slot : mSlots)
+    {
+        if (slot.Id != itemId)
+        {
+            continue;
+        }
+
+        const itemCount paddingCount = itemData->MaxStack - slot.Count;
+        if (paddingCount < remainCount)
+        {
+            remainCount -= paddingCount;
+        }
+        else
+        {
+            remainCount = 0;
+        }
+    }
+
+    if (0 < remainCount)
+    {
+        size_t loopCount = static_cast<size_t>((remainCount + itemData->MaxStack - 1) / itemData->MaxStack);
+        if (mMaxSlotCount <= mSlots.size() + loopCount)
+        {
+            return false;
+        }
+    }
+
+    return true;
+}
+
+itemCount InventoryComponent::GetTotalItemCount(itemID itemId) const
+{
+    const ItemData *itemData = FindItemData(itemId);
+    if (nullptr == itemData)
+    {
+        return 0;
+    }
+
+    itemCount rv = 0;
+    for (const InventorySlot &slot : mSlots)
+    {
+        if (slot.Id != itemId)
+        {
+            continue;
+        }
+
+        rv += slot.Count;
+    }
+
+    return rv;
+}
+
+void InventoryComponent::PrintInventory() const
+{
+    const size_t slotSize = mSlots.size();
+    for (size_t ii = 0; ii < slotSize; ++ii)
+    {
+        const InventorySlot &slot = mSlots[ii];
+        const ItemData *itemData = FindItemData(slot.Id);
+        std::cout << "[" << ii << "]" << " \"" << itemData->Name << "\" itemType: " << ToString(itemData->Type) << ", count: " << slot.Count << '\n';
+    }
+}
+
+const ItemData *InventoryComponent::FindItemData(itemID itemId) const
+{
+    std::unordered_map<itemID, ItemData>::const_iterator findIter = mItemDatabase.find(itemId);
+    if (findIter == mItemDatabase.end())
+    {
+        return nullptr;
+    }
+    return &findIter->second;
+}
+
+InventorySlot *InventoryComponent::FindSlot(itemID itemId)
+{
+    for (InventorySlot &slot : mSlots)
+    {
+        if (slot.Id == itemId)
+        {
+            return &slot;
+        }
+    }
+    return nullptr;
+}
+
+const InventorySlot *InventoryComponent::FindSlot(itemID itemId) const
+{
+    for (const InventorySlot &slot : mSlots)
+    {
+        if (slot.Id == itemId)
+        {
+            return &slot;
+        }
+    }
+    return nullptr;
+}
