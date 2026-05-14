@@ -1,0 +1,7 @@
+Version	1
+Player	"KIM"
+Item	1001	1
+Item	3001	5
+Item	2001	1
+Item	2001	1
+Item	2001	1
