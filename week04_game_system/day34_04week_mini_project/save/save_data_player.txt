@@ -1,0 +1,11 @@
+PlayerName	"KIM LEE"
+PlayerAttackPower	12
+PlayerDefensePower	3
+PlayerHP	20
+PlayerMaxHP	50
+InvenMaxSlotCount	10
+Item	1001	1
+Item	3001	5
+Item	2001	1
+Item	2001	1
+Item	2001	1
