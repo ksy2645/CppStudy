@@ -39,3 +39,6 @@ Makefile
 *.code-workspace
 .vs/
 .vscode/
+
+# misc
+*.zip
