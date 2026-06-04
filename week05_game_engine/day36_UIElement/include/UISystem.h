@@ -3,6 +3,7 @@
 #include <vector>
 #include <string>
 #include <iostream>
+#include <unordered_map>
 
 #include "UIElement.h"
 
@@ -45,14 +46,13 @@ public:
         return rawPtr->GetUIID();
     }
 
-    void CreateRoot();
-
     UIElement *FindUIElement(UIElementID id) const;
     void RemoveUIElement(UIElementID id);
 
     UIElement *GetRoot() const;
 
 private:
+    void CreateRoot();
     void RegistElement(UIElement *element);
     void UnregistElement(UIElement *element);
     void UnregistElementSubTree(UIElement *element);
@@ -61,5 +61,6 @@ private:
 private:
     UIElementID mNextUIID = 1;
     std::unique_ptr<UIElement> mRoot;
-    std::vector<UIElement *> mUIElements;
+
+    std::unordered_map<UIElementID, UIElement *> mElementsByID;
 };

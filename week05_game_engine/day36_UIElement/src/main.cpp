@@ -9,10 +9,10 @@ int main()
 {
     UISystem uiSys;
     UIElement *rootPtr = uiSys.GetRoot();
-    // if (nullptr == rootPtr)
-    // {
-    //     return 0;
-    // }
+    if (nullptr == rootPtr)
+    {
+        return 0;
+    }
 
     UIElementID inventoryPanelID = uiSys.MakeUIElement<PanelElement>(rootPtr->GetUIID(), "InventoryPanel");
 
@@ -58,5 +58,8 @@ int main()
         closeButtonPtr->Click();
     }
 
+    uiSys.RemoveUIElement(inventoryPanelID);
+
+    rootPtr->PrintTree();
     return 0;
 }

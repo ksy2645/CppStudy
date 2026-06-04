@@ -30,8 +30,6 @@ public:
     void SetIsActive(bool isActive);
     bool GetIsActive() const;
 
-    UIElement *FindUIElement(UIElementID id) const;
-
     void PrintTree(int32_t depth = 0) const;
     virtual void PrintStatus() const;
 
@@ -39,7 +37,6 @@ private:
     void AddChild(std::unique_ptr<UIElement> child);
     bool RemoveChild(UIElement *child);
     bool RemoveChildByID(UIElementID id);
-    void RemoveChildren();
 
 private:
     UIElementID mID;

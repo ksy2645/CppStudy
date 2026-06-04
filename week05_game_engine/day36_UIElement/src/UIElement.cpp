@@ -38,28 +38,6 @@ bool UIElement::GetIsActive() const
     return mIsActive;
 }
 
-UIElement *UIElement::FindUIElement(UIElementID id) const
-{
-    for (const std::unique_ptr<UIElement> &child : mChildren)
-    {
-        if (nullptr == child)
-        {
-            continue;
-        }
-
-        if (id == child->GetUIID())
-        {
-            return child.get();
-        }
-
-        if (UIElement *finded = child->FindUIElement(id))
-        {
-            return finded;
-        }
-    }
-    return nullptr;
-}
-
 void UIElement::PrintTree(int32_t depth) const
 {
     const char *indent = "  ";
@@ -94,6 +72,11 @@ void UIElement::PrintStatus() const
 
 void UIElement::AddChild(std::unique_ptr<UIElement> inChild)
 {
+    if (nullptr == inChild)
+    {
+        return;
+    }
+
     for (const std::unique_ptr<UIElement> &child : mChildren)
     {
         if (nullptr == child)
@@ -132,31 +115,6 @@ bool UIElement::RemoveChild(UIElement *child)
     }
 
     return false;
-}
-
-bool UIElement::RemoveChildByID(UIElementID id)
-{
-    UIElement *finded = FindUIElement(id);
-    if (nullptr == finded)
-    {
-        return false;
-    }
-
-    return RemoveChild(finded);
-}
-
-void UIElement::RemoveChildren()
-{
-    for (const std::unique_ptr<UIElement> &elementPtr : mChildren)
-    {
-        if (nullptr == elementPtr)
-        {
-            continue;
-        }
-        elementPtr->RemoveChildren();
-        elementPtr->mChildren.clear();
-    }
-    mChildren.clear();
 }
 
 const char *ToString(EUIType type)

@@ -39,17 +39,10 @@ void UISystem::CreateRoot()
 
 UIElement *UISystem::FindUIElement(UIElementID id) const
 {
-    for (UIElement *uielementPtr : mUIElements)
+    std::unordered_map<UIElementID, UIElement *>::const_iterator iter = mElementsByID.find(id);
+    if (iter != mElementsByID.end())
     {
-        if (nullptr == uielementPtr)
-        {
-            continue;
-        }
-
-        if (uielementPtr->GetUIID() == id)
-        {
-            return uielementPtr;
-        }
+        return iter->second;
     }
 
     return nullptr;
@@ -96,27 +89,18 @@ void UISystem::RegistElement(UIElement *element)
     {
         return;
     }
-    mUIElements.push_back(element);
+
+    mElementsByID.emplace(element->GetUIID(), element);
 }
 
 void UISystem::UnregistElement(UIElement *element)
 {
-    auto findedIter = std::find(mUIElements.begin(), mUIElements.end(), element);
-    if (findedIter != mUIElements.end())
+    if (nullptr == element)
     {
-        mUIElements.erase(findedIter);
+        return;
     }
 
-    // std::vector<UIElement *>::const_iterator iter = mUIElements.begin();
-    // while (iter != mUIElements.end())
-    // {
-    //     if ((*iter) == element)
-    //     {
-    //         mUIElements.erase(iter);
-    //         break;
-    //     }
-    //     iter++;
-    // }
+    mElementsByID.erase(element->GetUIID());
 }
 
 void UISystem::UnregistElementSubTree(UIElement *element)
