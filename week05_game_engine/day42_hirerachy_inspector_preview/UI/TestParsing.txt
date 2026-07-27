@@ -1,0 +1,10 @@
+Panel InventoryPanel 100 50 300 400
+  Panel InventoryPanel1 100 50 300 400 
+  Panel InventoryPanel2 100 50 300 400
+    Panel InventoryPanel3 100 50 300 400 
+  Panel InventoryPanel4 100 50 300 400
+    Panel InventoryPanel5 100 50 300 400
+      Panel InventoryPanel6 100 50 300 400
+      Panel InventoryPanel7 100 50 300 400
+        Panel InventoryPanel8 100 50 300 400
+  Panel InventoryPanel9 100 50 300 400
